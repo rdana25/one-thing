@@ -203,6 +203,18 @@ export default function CurrentTask({
         ? 'taskSlideOut 280ms cubic-bezier(0.22,1,0.36,1) both'
         : 'fadeIn 300ms cubic-bezier(0.22,1,0.36,1) both',
     }}>
+      {/* Logo — top left */}
+      <div style={{
+        position: 'absolute', top: 22, left: 24,
+        display: 'flex', alignItems: 'center', gap: 7,
+      }}>
+        <LogoMark />
+        <span style={{
+          fontSize: 12, fontWeight: 700, letterSpacing: '0.12em',
+          color: '#2a2a2a', textTransform: 'uppercase',
+        }}>One Thing</span>
+      </div>
+
       {/* Queue button */}
       <button
         onClick={onOpenQueue}
@@ -288,7 +300,29 @@ export default function CurrentTask({
           Done ✓
         </button>
       </div>
+
+      {/* Credit — bottom center */}
+      <p style={{
+        position: 'absolute', bottom: 14, left: 0, right: 0,
+        textAlign: 'center',
+        fontSize: 11, color: 'var(--accent)',
+        letterSpacing: '0.03em',
+        opacity: 0.5,
+        pointerEvents: 'none',
+      }}>
+        Made with ADHD Love by Riccardo Dana
+      </p>
     </div>
+  );
+}
+
+function LogoMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <rect width="18" height="18" rx="5" fill="#22C55E" fillOpacity="0.12" />
+      <rect x="1" y="1" width="16" height="16" rx="4" stroke="#22C55E" strokeWidth="1" strokeOpacity="0.3" />
+      <circle cx="9" cy="9" r="3.5" fill="#22C55E" fillOpacity="0.9" />
+    </svg>
   );
 }
 

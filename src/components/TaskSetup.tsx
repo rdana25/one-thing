@@ -70,6 +70,18 @@ export default function TaskSetup({ onStart }: Props) {
       overflowY: 'auto',
       animation: 'fadeIn 300ms cubic-bezier(0.22,1,0.36,1) both',
     }}>
+      {/* Logo — top left */}
+      <div style={{
+        position: 'absolute', top: 22, left: 24,
+        display: 'flex', alignItems: 'center', gap: 7,
+        pointerEvents: 'none',
+      }}>
+        <LogoMark />
+        <span style={{
+          fontSize: 12, fontWeight: 700, letterSpacing: '0.12em',
+          color: '#2a2a2a', textTransform: 'uppercase',
+        }}>One Thing</span>
+      </div>
       {/* Scrollable content, vertically centered when short */}
       <div style={{
         flex: 1,
@@ -212,8 +224,9 @@ export default function TaskSetup({ onStart }: Props) {
       <p style={{
         position: 'absolute', bottom: hasAnything ? 100 : 20, left: 0, right: 0,
         textAlign: 'center',
-        fontSize: 11, color: '#222',
+        fontSize: 11, color: 'var(--accent)',
         letterSpacing: '0.03em',
+        opacity: 0.5,
         transition: 'bottom 200ms ease',
         pointerEvents: 'none',
       }}>
@@ -266,6 +279,16 @@ export default function TaskSetup({ onStart }: Props) {
         </div>
       )}
     </div>
+  );
+}
+
+function LogoMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <rect width="18" height="18" rx="5" fill="#22C55E" fillOpacity="0.12" />
+      <rect x="1" y="1" width="16" height="16" rx="4" stroke="#22C55E" strokeWidth="1" strokeOpacity="0.3" />
+      <circle cx="9" cy="9" r="3.5" fill="#22C55E" fillOpacity="0.9" />
+    </svg>
   );
 }
 
